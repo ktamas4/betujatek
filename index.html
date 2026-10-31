@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="hu"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Betűjáték"><meta name="theme-color" content="#1e1b4b">
+<title>Betűjáték</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="manifest" id="mf">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden;background:#0b0b14;font-family:-apple-system,system-ui,sans-serif;color:#fff;touch-action:manipulation}
+.half{position:absolute;left:0;right:0;height:50%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#top{top:0;background:linear-gradient(160deg,#312e81,#1e1b4b);padding-top:env(safe-area-inset-top)}
+#bot{bottom:0;background:linear-gradient(200deg,#7c2d12,#431407);padding-bottom:env(safe-area-inset-bottom)}
+.lbl{font-size:clamp(14px,2.2vh,20px);letter-spacing:.2em;text-transform:uppercase;opacity:.7;font-weight:600}
+.let{font-weight:800;line-height:1;font-size:min(36vh,60vw);white-space:nowrap;transition:transform .25s,opacity .25s}
+.let.l2{font-size:min(36vh,44vw)}.let.l3{font-size:min(36vh,30vw)}
+.let.out{opacity:0;transform:rotateX(90deg) scale(.8)}
+#btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:96px;height:96px;border-radius:50%;border:3px solid rgba(255,255,255,.85);background:#0b0b14;color:#fff;font-size:20px;font-weight:700;box-shadow:0 6px 24px rgba(0,0,0,.6);transition:transform .12s;z-index:2}
+#btn:active,#btn.p{transform:translate(-50%,-50%) scale(.88)}
+</style></head><body>
+<div class="half" id="top"><div class="lbl">Kezdőbetű</div><div class="let" id="a">A</div></div>
+<div class="half" id="bot"><div class="lbl">Utolsó betű</div><div class="let" id="b">Z</div></div>
+<button id="btn" aria-label="Újra">Újra</button>
+<script>
+const L="A Á B C CS D DZ DZS E É F G GY H I Í J K L LY M N NY O Ó Ö Ő P R S SZ T TY U Ú Ü Ű V Z ZS".split(" ");
+document.getElementById('mf').href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify({name:"Betűjáték",short_name:"Betűjáték",display:"standalone",background_color:"#0b0b14",theme_color:"#1e1b4b",start_url:".",icons:[{src:document.querySelector('link[rel=apple-touch-icon]').href,sizes:"180x180",type:"image/png"}]}));
+function r(n){const u=new Uint32Array(1),m=Math.floor(4294967296/n)*n;do crypto.getRandomValues(u);while(u[0]>=m);return u[0]%n}
+let last="";const A=document.getElementById('a'),B=document.getElementById('b'),btn=document.getElementById('btn');
+function set(el,t){el.textContent=t;el.classList.remove('l2','l3');if(t.length>1)el.classList.add('l'+t.length)}
+function gen(anim){let x,y;do{x=L[r(L.length)];y=L[r(L.length)]}while(x+"|"+y===last);last=x+"|"+y;
+if(!anim){set(A,x);set(B,y);return}
+A.classList.add('out');B.classList.add('out');setTimeout(()=>{set(A,x);set(B,y);A.classList.remove('out');B.classList.remove('out')},180)}
+btn.addEventListener('click',()=>{btn.classList.add('p');setTimeout(()=>btn.classList.remove('p'),120);if(navigator.vibrate)navigator.vibrate(15);gen(true)});
+let lt=0;document.addEventListener('touchend',e=>{const n=Date.now();if(n-lt<300)e.preventDefault();lt=n},{passive:false});
+document.addEventListener('gesturestart',e=>e.preventDefault());
+gen(false);
+</script></body></html>
