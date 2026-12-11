@@ -25,10 +25,51 @@ html,body{height:100%;overflow:hidden;background:#0b0b14;font-family:-apple-syst
 <script>
 const L="A Á B C CS D DZ DZS E É F G GY H I Í J K L LY M N NY O Ó Ö Ő P R S SZ T TY U Ú Ü Ű V Z ZS".split(" ");
 document.getElementById('mf').href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify({name:"Betűjáték",short_name:"Betűjáték",display:"standalone",background_color:"#0b0b14",theme_color:"#1e1b4b",start_url:".",icons:[{src:document.querySelector('link[rel=apple-touch-icon]').href,sizes:"180x180",type:"image/png"}]}));
+// LETTER-WEIGHTS-START
+/* Kezdő- és végbetű-súlyok: Magyar Ispell 1.9 címszavai
+   (LibreOffice hu_HU.dic, commit 74b6ae2a2df2, 2025-12-16).
+   N=71150 kisbetűs címszó. Kihagyva: tulajdonnevek, mozaikszók,
+   mértékegységek, számok és a Q/W/X/Y idegen írásmód.
+   SW / EW: hány szó kezdődik, illetve végződik az adott betűvel.
+   A többjegyű betűk (DZS, CS, DZ, GY, LY, NY, SZ, TY, ZS) egy betűnek
+   számítanak, a hosszú alakjuk is (ssz = SZ, ccs = CS).
+   VB: 40×40 bitmaszk, 1 ha a (kezdő, végső) pár legalább egy szóban él.
+   A független húzás 0.240%-a ilyen üres pár;
+   ezeket újrasorsoljuk. A legnagyobb eltolás kezdő K 0.024 és végső K 0.035 százalékpont.
+   Újragenerálás: python3 scripts/letter_weights.py --check
+*/
+const SW=[
+  /*A*/2946,/*Á*/892,/*B*/3395,/*C*/787,/*CS*/1403,/*D*/1854,/*DZ*/4,/*DZS*/33,
+  /*E*/2935,/*É*/951,/*F*/4263,/*G*/1265,/*GY*/726,/*H*/5112,/*I*/1723,/*Í*/152,
+  /*J*/990,/*K*/7325,/*L*/2413,/*LY*/20,/*M*/4743,/*N*/1971,/*NY*/1072,/*O*/977,
+  /*Ó*/203,/*Ö*/1304,/*Ő*/323,/*P*/3515,/*R*/2344,/*S*/2160,/*SZ*/3714,/*T*/4564,
+  /*TY*/18,/*U*/658,/*Ú*/288,/*Ü*/310,/*Ű*/34,/*V*/3005,/*Z*/496,/*ZS*/262,
+];
+const EW=[
+  /*A*/5529,/*Á*/149,/*B*/363,/*C*/293,/*CS*/270,/*D*/1937,/*DZ*/4,/*DZS*/1,
+  /*E*/1510,/*É*/586,/*F*/81,/*G*/3044,/*GY*/286,/*H*/49,/*I*/2738,/*Í*/13,
+  /*J*/425,/*K*/10571,/*L*/4438,/*LY*/373,/*M*/1994,/*N*/3831,/*NY*/996,/*O*/57,
+  /*Ó*/3622,/*Ö*/0,/*Ő*/2232,/*P*/545,/*R*/2727,/*S*/10500,/*SZ*/823,/*T*/7557,
+  /*TY*/52,/*U*/145,/*Ú*/393,/*Ü*/21,/*Ű*/702,/*V*/512,/*Z*/1715,/*ZS*/66,
+];
+const VB=Uint8Array.from(atob("P3///f8/e3/99r9///3/P3///dI3/3/9dj9///33AUIEAAAhSzf5An9///3/LXt//fc/f//9/z9///3/Pd9//f8//3/99z9f//32L1t3/XQ/e3/9dD////3/P19//fczCgbhAD9///3/P1v//f8923/9dC9/f/10L0l//XQ9W//99ydff/1xf////f8////9/z////3+P/9//fc/X//9/wkCFzUQP1t//WM/W3f9di17fv19AUpWvUA/+//9/y/ff/13PU9//XI="),c=>c.charCodeAt(0));
+// LETTER-WEIGHTS-END
 function r(n){const u=new Uint32Array(1),m=Math.floor(4294967296/n)*n;do crypto.getRandomValues(u);while(u[0]>=m);return u[0]%n}
+function pick(w){let n=0;for(let i=0;i<w.length;i++)n+=w[i];let x=r(n);for(let i=0;i<w.length;i++){if(x<w[i])return i;x-=w[i]}return w.length-1}
+function pairOk(i,j){const k=i*L.length+j;return (VB[k>>3]>>(k&7))&1}
 let last="";const A=document.getElementById('a'),B=document.getElementById('b'),btn=document.getElementById('btn');
 function set(el,t){el.textContent=t;el.classList.remove('l2','l3');if(t.length>1)el.classList.add('l'+t.length)}
-function gen(anim){let x,y;do{x=L[r(L.length)];y=L[r(L.length)]}while(x+"|"+y===last);last=x+"|"+y;
+function gen(anim){
+let x=null,y=null,rep=null;
+for(let t=0;t<64;t++){
+const i=pick(SW),j=pick(EW);
+if(!pairOk(i,j))continue;
+const a=L[i],b=L[j];
+if(a+"|"+b!==last){x=a;y=b;break}
+rep=[a,b];
+}
+if(x===null){if(!rep)return;x=rep[0];y=rep[1]}
+last=x+"|"+y;
 if(!anim){set(A,x);set(B,y);return}
 A.classList.add('out');B.classList.add('out');setTimeout(()=>{set(A,x);set(B,y);A.classList.remove('out');B.classList.remove('out')},180)}
 btn.addEventListener('click',()=>{btn.classList.add('p');setTimeout(()=>btn.classList.remove('p'),120);if(navigator.vibrate)navigator.vibrate(15);gen(true)});
